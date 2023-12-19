@@ -1,13 +1,15 @@
 module.exports = {
     env: {
         node: true,
-        commonjs: true,
+        commonjs: false,
         es2021: true,
     },
-    extends: ['plugin:prettier/recommended', 'plugin:node/recommended', 'plugin:security/recommended-legacy'],
-    plugins: ['prettier', 'import', 'node', 'security', 'promise'],
+
+    extends: ['eslint:recommended', 'plugin:prettier/recommended', 'plugin:security/recommended-legacy'],
+    plugins: ['prettier', 'import', 'security', 'promise'],
     parserOptions: {
-        ecmaVersion: 12,
+        ecmaVersion: 2021,
+        sourceType: 'module',
     },
     rules: {
         'prettier/prettier': ['error'],
@@ -16,12 +18,20 @@ module.exports = {
         'import/order': [
             'error',
             {
-                groups: ['builtin', 'external', 'internal', ['sibling', 'parent'], 'index', 'unknown'],
+                groups: [['builtin', 'external'], 'internal', ['sibling', 'parent'], 'index', 'unknown'],
                 'newlines-between': 'always',
                 alphabetize: {
                     order: 'asc',
                     caseInsensitive: true,
                 },
+                pathGroups: [
+                    {
+                        pattern: '@/**',
+                        group: 'internal',
+                        position: 'after',
+                    },
+                ],
+                pathGroupsExcludedImportTypes: ['builtin'],
             },
         ],
 
@@ -36,7 +46,7 @@ module.exports = {
         'array-bracket-newline': 'warn',
         'consistent-return': 'error',
         eqeqeq: 'error',
-        'no-unused-expressions': 'warn',
+        'no-unused-expressions': ['error', { allowTernary: true }],
         'no-unused-vars': [
             'error',
             {
@@ -62,10 +72,13 @@ module.exports = {
 
         indent: ['error', 4],
 
+        'lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
+
         'no-extra-parens': 'error',
         'no-return-await': 'error',
         'no-duplicate-imports': 'error',
-        'no-unused-expressions': ['error', { allowTernary: true }],
+
+        'no-undef': 'off',
 
         'security/detect-non-literal-fs-filename': 'error',
         'security/detect-object-injection': 'error',
@@ -82,15 +95,5 @@ module.exports = {
         'promise/no-new-statics': 'error',
         'promise/no-return-in-finally': 'warn',
         'promise/valid-params': 'warn',
-
-        'node/exports-style': ['error', 'module.exports'],
-        'node/file-extension-in-import': ['error', 'always'],
-        'node/prefer-global/buffer': ['error', 'always'],
-        'node/prefer-global/console': ['error', 'always'],
-        'node/prefer-global/process': ['error', 'always'],
-        'node/prefer-global/url-search-params': ['error', 'always'],
-        'node/prefer-global/url': ['error', 'always'],
-        'node/prefer-promises/dns': 'error',
-        'node/prefer-promises/fs': 'error',
     },
 };
