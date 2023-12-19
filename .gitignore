@@ -1,0 +1,40 @@
+# Logs
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+dist-ssr
+*.local
+
+# Editor directories and files
+# .vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+package-lock.json
+yarn.lock
+.env
+
+
+node_modules
+.env
+redis-master
+redis-slave
+migrations
+docker-entrypoint-initdb.d
+setup
+file
+scrip/log_scrip_redis_date.txt
+scrip/.env
+test/jest/.env
+mongo
