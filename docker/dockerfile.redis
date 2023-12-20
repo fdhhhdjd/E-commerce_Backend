@@ -11,6 +11,5 @@ RUN touch /usr/local/bin/script/logs/log_script_redis_date.txt && \
 # Check logrotate exit and Install logrotate
 RUN apt-get update && apt-get install logrotate -y
 
-# Copy code script
-COPY script /usr/local/bin/script
+
 

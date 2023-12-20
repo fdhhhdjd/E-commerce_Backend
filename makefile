@@ -8,7 +8,6 @@ default:
 
 run-build:
 	sudo docker-compose -f $(DOCKER_COMPOSE) up -d --build
-	sudo chmod -R 755 script/
 
 run-dev:
 	sudo docker-compose -f $(DOCKER_COMPOSE) up -d
@@ -18,3 +17,5 @@ into-source:
 
 into-source-cache:
 	docker exec -it  $(DOCKER_EXEC_CACHE) sh
+
+# sudo chmod -R 755 script/
