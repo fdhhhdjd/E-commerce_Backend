@@ -46,3 +46,4 @@ addons
 commitlint.config.js
 makefile
 setup
+script
