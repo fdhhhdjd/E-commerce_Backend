@@ -5,7 +5,7 @@ const {
 } = require('./src/common/configs/app.config');
 
 const server = app.listen(PORT, () => {
-    console.info(`AI No swap image start with http://localhost:${PORT}`);
+    console.info(`Api backend start with http://localhost:${PORT}`);
 });
 
 process.on('SIGINT', () => {

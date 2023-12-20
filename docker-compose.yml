@@ -1,0 +1,56 @@
+version: '3.7'
+services:
+    # Todo: 1. Api Backend
+    api_backend:
+        container_name: api_backend_service
+        depends_on:
+            - redis-master
+        restart: always
+        build:
+            dockerfile: ./docker/Dockerfile
+            context: .
+        environment:
+            NODE_ENV: DEV
+        ports:
+            - ${PORT}:${PORT}
+        volumes:
+            - './src:/usr/src/app/src'
+        env_file:
+            - .env
+        command: yarn dev
+        networks:
+            - api_backend_service-network
+
+    # Todo: 2. Cache Redis (Main)
+    redis-master:
+        container_name: redis-master
+        image: redis:latest
+        build:
+            dockerfile: ./docker/dockerfile.redis
+            context: .
+        restart: always
+        environment:
+            REDIS_PASSWORD: '${REDIS_PASSWORD}'
+            TZ: '${TIME_DATE_TZ}'
+        command: sh -c "redis-server /usr/local/etc/redis/redis.conf --requirepass ${REDIS_PASSWORD} --maxmemory ${MAXMEMORY} & cd /usr/local/bin/script && ./script_redis.sh && logrotate /usr/local/bin/script/logs/logrotate.conf"
+        env_file:
+            - .env
+        volumes:
+            - redis-master:/data
+            - ./script:/usr/local/bin/script
+        ports:
+            - ${REDIS_PORT}:${REDIS_PORT}
+        networks:
+            - api_backend_service-network
+        healthcheck:
+            test: ['CMD', 'redis-cli', 'ping']
+            interval: 30s
+            timeout: 10s
+            retries: 5
+
+networks:
+    api_backend_service-network:
+        driver: bridge
+volumes:
+    redis-master:
+        driver: local

@@ -70,8 +70,6 @@ module.exports = {
 
         'arrow-parens': ['error', 'always'],
 
-        indent: ['error', 4],
-
         'lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
 
         'no-extra-parens': 'error',
