@@ -41,9 +41,9 @@ app.use(
 app.use('/api', require('./app/v1/routes'));
 
 //* Error
-app.use((error, _, __, next) => {
-    const ErrorCode = new Error(reasonPhrases.NOT_FOUND);
-    error.status = statusCodes.NOT_FOUND;
+app.use((_, __, next) => {
+    const ErrorCode = new Error(StatusCodes.NOT_FOUND);
+    ErrorCode.status = StatusCodes.NOT_FOUND;
     return next(ErrorCode);
 });
 
