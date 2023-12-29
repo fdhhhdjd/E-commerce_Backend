@@ -24,7 +24,7 @@ run-down:
 into-source:
 	docker exec -it  $(DOCKER_EXEC_APP) sh
 
-into-source-cache:
+into-source-redis:
 	docker exec -it  $(DOCKER_EXEC_CACHE) sh
 
 update-registry: 
@@ -33,3 +33,10 @@ update-registry:
 
 permision-script:
 	sudo chmod -R $(PERMISSION_VALUE) script/
+
+into-redis:
+	docker exec -it -e REDISCLI_AUTH=$(REDIS_PASSWORD) $(DOCKER_EXEC_CACHE) redis-cli -h $(REDIS_HOST) -p $(REDIS_PORT)
+
+measure-redis:
+	docker container exec -it $(REDIS_HOST) redis-cli --latency
+
