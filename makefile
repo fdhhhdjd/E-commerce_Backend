@@ -1,4 +1,3 @@
-
 # Get file .env
 include .env
 export $(shell sed 's/=.*//' .env)
