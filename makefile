@@ -14,6 +14,7 @@ default:
 
 run-build:
 	sudo docker-compose -f $(DOCKER_COMPOSE) up -d --build
+	make remove-image-none
 
 run-dev:
 	docker-compose -f $(DOCKER_COMPOSE) up -d
@@ -26,6 +27,9 @@ into-source:
 
 into-source-redis:
 	docker exec -it  $(DOCKER_EXEC_CACHE) sh
+
+remove-image-none:
+	docker images --filter "dangling=true" -q --no-trunc | xargs -r docker rmi || true
 
 update-registry: 
 	docker build -t $(DOCKER_IMAGE_NAME) -f $(DOCKERFILE_PATH) .
