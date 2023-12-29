@@ -15,8 +15,6 @@ const {
 } = require('./common/configs/app.config');
 const { NODE_ENV, LIMIT } = require('./common/constants');
 const { StatusCodes, ReasonPhrases } = require('./common/utils/httpStatusCode');
-const reasonPhrases = require('./common/utils/reasonPhrases');
-const statusCodes = require('./common/utils/statusCodes');
 const RateLimitIp = require('./middlewares/rateLimitMiddleware');
 
 app.use(morgan(morganConfig));
