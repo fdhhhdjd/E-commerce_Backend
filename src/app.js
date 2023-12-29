@@ -13,11 +13,14 @@ require('dotenv').config();
 const {
     app: { morgan: morganConfig, node },
 } = require('./common/configs/app.config');
-const { NODE_ENV, ENABLE_IP, LIMIT } = require('./common/constants');
+const { NODE_ENV, LIMIT } = require('./common/constants');
 const { StatusCodes, ReasonPhrases } = require('./common/utils/httpStatusCode');
+const reasonPhrases = require('./common/utils/reasonPhrases');
+const statusCodes = require('./common/utils/statusCodes');
+const RateLimitIp = require('./middlewares/rateLimitMiddleware');
 
 app.use(morgan(morganConfig));
-app.enable(ENABLE_IP);
+app.enable();
 app.use(cors());
 app.use(helmet());
 app.use(compression());
@@ -26,6 +29,7 @@ app.use(
         limit: LIMIT._5_MB,
     }),
 );
+app.use(RateLimitIp);
 app.use(cookieParser());
 app.use(
     express.urlencoded({
@@ -37,7 +41,11 @@ app.use(
 app.use('/api', require('./app/v1/routes'));
 
 //* Error
-app.use(require('./app/v1/routes/error'));
+app.use((error, _, __, next) => {
+    const ErrorCode = new Error(reasonPhrases.NOT_FOUND);
+    error.status = statusCodes.NOT_FOUND;
+    return next(ErrorCode);
+});
 
 app.use((error, _, res, __) => {
     const statusCode = error.status || StatusCodes.INTERNAL_SERVER_ERROR;
