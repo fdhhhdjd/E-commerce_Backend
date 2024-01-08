@@ -2,11 +2,14 @@
 
 //* IMPORT
 const { StatusCodes, ReasonPhrases } = require('../common/utils/httpStatusCode');
-
+const logger = require('../loggers/winston.log');
 class ErrorResponse extends Error {
     constructor(message, status) {
         super(message);
         this.status = status;
+
+        // Log error
+        logger.error(`${this.status} = ${this.message}`);
     }
 }
 class BadRequestRequestError extends ErrorResponse {
