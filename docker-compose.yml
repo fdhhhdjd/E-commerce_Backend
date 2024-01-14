@@ -24,7 +24,7 @@ services:
     # Todo: 2. Cache Redis (Main)
     redis-master:
         container_name: redis-master
-        image: redis:latest
+        image: redis:alpine
         build:
             dockerfile: ./docker/dockerfile.redis
             context: .
@@ -32,17 +32,18 @@ services:
         environment:
             - REDIS_PASSWORD=${REDIS_PASSWORD}
             - TZ=${TIME_DATE_TZ}
-        command: >
-            sh -c '
-               redis-server /usr/local/etc/redis/redis.conf --requirepass ${REDIS_PASSWORD} --maxmemory ${MAXMEMORY} --maxmemory-policy ${ALGORITHM} &&
-                   cd /usr/local/bin/script &&
-                       ./script_redis.sh &&
-                           logrotate /usr/local/bin/script/logs/logrotate.conf
-                   '
+        # command: >
+        #     sh -c '
+        #        redis-server /usr/local/etc/redis/redis.conf --requirepass ${REDIS_PASSWORD} --maxmemory ${MAXMEMORY} --maxmemory-policy ${ALGORITHM} &&
+        #            cd /usr/local/bin/script &&
+        #                ./script_redis.sh &&
+        #                    logrotate /usr/local/bin/script/logs/logrotate.conf
+        #            '
+        command: redis-server /usr/local/etc/redis/redis.conf        
         env_file:
             - .env
         volumes:
-            - redis-master:/data
+            - ./redis/data:/data
             - ./script:/usr/local/bin/script
             - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
         ports:
