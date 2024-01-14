@@ -10,7 +10,7 @@ services:
             dockerfile: ./docker/Dockerfile
             context: .
         environment:
-            NODE_ENV: DEV
+            - NODE_ENV=${NODE_ENV}
         ports:
             - ${PORT}:${PORT}
         volumes:
@@ -30,28 +30,9 @@ services:
             context: .
         restart: always
         environment:
-<<<<<<< HEAD
             - REDIS_PASSWORD=${REDIS_PASSWORD}
             - TZ=${TIME_DATE_TZ}
-        # command: >
-        #     sh -c '
-        #        redis-server /usr/local/etc/redis/redis.conf --requirepass ${REDIS_PASSWORD} --maxmemory ${MAXMEMORY} --maxmemory-policy ${ALGORITHM} &&
-        #            cd /usr/local/bin/script &&
-        #                ./script_redis.sh &&
-        #                    logrotate /usr/local/bin/script/logs/logrotate.conf
-        #            '
         command: redis-server /usr/local/etc/redis/redis.conf        
-=======
-            REDIS_PASSWORD: '${REDIS_PASSWORD}'
-            TZ: '${TIME_DATE_TZ}'
-        command: >
-            sh -c '
-               redis-server /usr/local/etc/redis/redis.conf --requirepass ${REDIS_PASSWORD} --maxmemory ${MAXMEMORY} --maxmemory-policy ${ALGORITHM} &&
-                   cd /usr/local/bin/script &&
-                       ./script_redis.sh &&
-                           logrotate /usr/local/bin/script/logs/logrotate.conf
-                   '
->>>>>>> parent of 13ed830 (fix: edit docker)
         env_file:
             - .env
         volumes:
@@ -67,7 +48,6 @@ services:
             interval: 30s
             timeout: 10s
             retries: 5
-
 networks:
     api_backend_service-network:
         driver: bridge
