@@ -37,3 +37,4 @@ script/log_script_redis_date.txt
 script/.env
 test/jest/.env
 mongo
+redis/data/
